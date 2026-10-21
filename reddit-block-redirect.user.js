@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Reddit Blocked Page Redirect
 // @namespace    reddit-block-redirect
-// @version      1.0
+// @version      1.1
 // @updateURL    https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js
 // @downloadURL  https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js
 // @description  Redirect to Redlib when it detects a Reddit blocked page
@@ -26,12 +26,7 @@
     button.textContent = 'Open in Redlib';
 
     button.style.cssText = `
-        position: fixed !important;
-        top: 16px !important;
-        right: 16px !important;
-        left: auto !important;
-        bottom: auto !important;
-        z-index: 2147483647 !important;
+        position: static !important;
 
         display: flex !important;
         align-items: center !important;
@@ -43,10 +38,10 @@
         padding: 8px 12px !important;
         margin: 0 !important;
 
-        background: #ffffff !important;
-        color: #111111 !important;
+        background: #dc2626 !important;
+        color: #ffffff !important;
 
-        border: 1px solid #dcdcdc !important;
+        border: 1px solid #b91c1c !important;
         border-radius: 7px !important;
 
         font-family:
@@ -68,11 +63,11 @@
     `;
 
     button.addEventListener('mouseenter', () => {
-        button.style.setProperty('background', '#f5f5f5', 'important');
+        button.style.setProperty('background', '#b91c1c', 'important');
     });
 
     button.addEventListener('mouseleave', () => {
-        button.style.setProperty('background', '#ffffff', 'important');
+        button.style.setProperty('background', '#dc2626', 'important');
     });
 
     button.addEventListener('click', () => {
@@ -83,5 +78,32 @@
         window.location.href = newURL.href;
     });
 
-    document.body.appendChild(button);
+    const buttonRow = document.createElement('div');
+    buttonRow.style.cssText = `
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+        flex-basis: 100% !important;
+        margin-top: 16px !important;
+    `;
+    buttonRow.appendChild(button);
+
+    const controls = Array.from(document.querySelectorAll('a, button, [role="button"]'));
+    const label = (element) => element.textContent.trim().replace(/\s+/g, ' ').toLowerCase();
+    const loginButton = controls.find((element) => /^(log in|login)$/.test(label(element)));
+    const ticketButton = controls.find((element) => label(element) === 'file a ticket');
+
+    if (loginButton && ticketButton) {
+        let buttonGroup = loginButton.parentElement;
+        while (buttonGroup && !buttonGroup.contains(ticketButton)) {
+            buttonGroup = buttonGroup.parentElement;
+        }
+
+        if (buttonGroup && buttonGroup !== document.body && buttonGroup !== document.documentElement) {
+            buttonGroup.after(buttonRow);
+            return;
+        }
+    }
+
+    document.body.appendChild(buttonRow);
 })();
