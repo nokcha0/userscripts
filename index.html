@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100f0f">
+<title>userscripts</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #100f0f;
+    --fg: #f2f0e5;
+    --muted: #878580;
+    --card: #1c1b1a;
+    --border: rgb(87 86 83 / 48%);
+    --accent: #a7b9a0;
+    --link-hover: #b8b8b8;
+    --focus-ring: rgb(167 185 160 / 65%);
+    --selection: rgb(167 189 156 / 45%);
+  }
+  * { box-sizing: border-box; }
+  *::selection { background: var(--selection); color: var(--fg); }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  body {
+    margin: 0 auto;
+    max-width: 720px;
+    padding: 32px 20px 64px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  h1 { margin: 0; font-size: 1.6rem; }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .repo:hover { color: var(--fg); border-color: var(--accent); }
+  .repo svg { width: 16px; height: 16px; fill: currentColor; }
+  p.lead { margin: 0 0 24px; color: var(--muted); }
+  h2 {
+    margin: 32px 0 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .group-head label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  li + li { margin-top: 8px; }
+  input[type="checkbox"] {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .meta { flex: 1; min-width: 0; }
+  .name { font-weight: 600; }
+  .desc { color: var(--muted); font-size: 0.875rem; }
+  .install {
+    flex: none;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .install:hover { border-color: var(--accent); color: var(--link-hover); }
+  .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  button {
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .hint { color: var(--muted); font-size: 0.875rem; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>userscripts</h1>
+    <a class="repo" href="https://github.com/nokcha0/userscripts">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      GitHub
+    </a>
+  </div>
+  <p class="lead">Select scripts, then install with Tampermonkey. Confirm once per script.</p>
+
+  <div class="actions">
+    <button id="install-selected" disabled>Install selected</button>
+    <span class="hint">One tab per script. Allow popups if prompted.</span>
+  </div>
+
+  <h2 class="group-head">
+    <label><input type="checkbox" class="group-check" data-group="mcgill" checked> McGill</label>
+  </h2>
+  <ul id="mcgill">
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Dark Mode"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">
+      <div class="meta">
+        <div class="name">MyCourses better PDF View - Dark Mode</div>
+        <div class="desc">Dark theme for PDFs.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Header Toggle"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">
+      <div class="meta">
+        <div class="name">MyCourses better PDF View - Header Toggle</div>
+        <div class="desc">Toggle the PDF header.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Captions Lock"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">
+      <div class="meta">
+        <div class="name">MyCourses Lecture Recordings Captions Lock</div>
+        <div class="desc">Keep captions on.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Save Transcription"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">
+      <div class="meta">
+        <div class="name">MyCourses Lecture Recordings Save Transcription</div>
+        <div class="desc">Save transcripts as TXT.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="MyCourses Suppress Course Evaluation Popup"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">
+      <div class="meta">
+        <div class="name">MyCourses Suppress Course Evaluation Popup</div>
+        <div class="desc">Hide course eval popups.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="SSMU Fee Opt-Out Automator"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">
+      <div class="meta">
+        <div class="name">SSMU Fee Opt-Out Automator</div>
+        <div class="desc">Batch fee opt-outs on Minerva.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">Install</a>
+    </li>
+  </ul>
+
+  <h2 class="group-head">
+    <label><input type="checkbox" class="group-check" data-group="other" checked> Other</label>
+  </h2>
+  <ul id="other">
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="Reddit Blocked Page Redirect"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">
+      <div class="meta">
+        <div class="name">Reddit Blocked Page Redirect</div>
+        <div class="desc">Open blocked pages in Redlib.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">Install</a>
+    </li>
+    <li>
+      <input type="checkbox" class="pick" checked aria-label="Sporcle Tab to Next"
+        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">
+      <div class="meta">
+        <div class="name">Sporcle Tab to Next</div>
+        <div class="desc">Tab / Shift+Tab to move slots.</div>
+      </div>
+      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">Install</a>
+    </li>
+  </ul>
+
+  <footer>
+    If a link shows code instead of the install page, paste it into the Tampermonkey dashboard and press Ctrl/Cmd+S.
+    Updates are automatic.
+  </footer>
+
+<script>
+  const picks = [...document.querySelectorAll('.pick')];
+  const groups = [...document.querySelectorAll('.group-check')];
+  const button = document.getElementById('install-selected');
+
+  function boxesFor(group) {
+    return [...document.getElementById(group.dataset.group).querySelectorAll('.pick')];
+  }
+
+  function sync() {
+    for (const group of groups) {
+      const boxes = boxesFor(group);
+      const checked = boxes.filter((box) => box.checked).length;
+      group.checked = checked === boxes.length;
+      group.indeterminate = checked > 0 && checked < boxes.length;
+    }
+
+    const count = picks.filter((box) => box.checked).length;
+    button.disabled = count === 0;
+    button.textContent = count ? `Install selected (${count})` : 'Install selected';
+  }
+
+  for (const group of groups) {
+    group.addEventListener('change', () => {
+      for (const box of boxesFor(group)) box.checked = group.checked;
+      sync();
+    });
+  }
+
+  for (const box of picks) box.addEventListener('change', sync);
+
+  button.addEventListener('click', () => {
+    for (const box of picks) {
+      if (box.checked) window.open(box.value, '_blank', 'noopener');
+    }
+  });
+
+  sync();
+</script>
+</body>
+</html>
