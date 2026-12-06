@@ -65,13 +65,44 @@
     letter-spacing: 0.06em;
     color: var(--muted);
   }
-  .group-head label {
-    display: inline-flex;
+  .group-head {
+    display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .group-toggle {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     text-transform: uppercase;
     cursor: pointer;
   }
+  .group-toggle:hover { color: var(--link-hover); }
+  .chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 160ms ease;
+  }
+  .group.is-collapsed .chevron { transform: rotate(-90deg); }
+  .group-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 200ms ease;
+  }
+  .group-body > ul { overflow: hidden; min-height: 0; }
+  .group.is-collapsed .group-body { grid-template-rows: 0fr; }
   ul { list-style: none; margin: 0; padding: 0; }
   li {
     display: flex;
@@ -108,7 +139,7 @@
   }
   .install:hover { border-color: var(--accent); color: var(--link-hover); }
   .actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  button {
+  .actions button {
     padding: 8px 18px;
     border: 0;
     border-radius: 6px;
@@ -118,10 +149,14 @@
     font-weight: 600;
     cursor: pointer;
   }
-  button:hover:not(:disabled) { filter: brightness(1.08); }
-  button:disabled { opacity: 0.5; cursor: default; }
+  .actions button:hover:not(:disabled) { filter: brightness(1.08); }
+  .actions button:disabled { opacity: 0.5; cursor: default; }
   .hint { color: var(--muted); font-size: 0.875rem; }
   footer { margin-top: 32px; color: var(--muted); font-size: 0.8rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .group-body,
+    .chevron { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -139,89 +174,105 @@
     <span class="hint">One tab per script. Allow popups if prompted.</span>
   </div>
 
-  <h2 class="group-head">
-    <label><input type="checkbox" class="group-check" data-group="mcgill" checked> McGill</label>
-  </h2>
-  <ul id="mcgill">
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Dark Mode"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">
-      <div class="meta">
-        <div class="name">MyCourses better PDF View - Dark Mode</div>
-        <div class="desc">Dark theme for PDFs.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Header Toggle"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">
-      <div class="meta">
-        <div class="name">MyCourses better PDF View - Header Toggle</div>
-        <div class="desc">Toggle the PDF header.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Captions Lock"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">
-      <div class="meta">
-        <div class="name">MyCourses Lecture Recordings Captions Lock</div>
-        <div class="desc">Keep captions on.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Save Transcription"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">
-      <div class="meta">
-        <div class="name">MyCourses Lecture Recordings Save Transcription</div>
-        <div class="desc">Save transcripts as TXT.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="MyCourses Suppress Course Evaluation Popup"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">
-      <div class="meta">
-        <div class="name">MyCourses Suppress Course Evaluation Popup</div>
-        <div class="desc">Hide course eval popups.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="SSMU Fee Opt-Out Automator"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">
-      <div class="meta">
-        <div class="name">SSMU Fee Opt-Out Automator</div>
-        <div class="desc">Batch fee opt-outs on Minerva.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">Install</a>
-    </li>
-  </ul>
+  <section class="group">
+    <h2 class="group-head">
+      <input type="checkbox" class="group-check" data-group="mcgill" checked aria-label="Select all McGill scripts">
+      <button class="group-toggle" type="button" aria-expanded="true" aria-controls="mcgill-panel">
+        <span>McGill</span>
+        <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+      </button>
+    </h2>
+    <div class="group-body" id="mcgill-panel">
+      <ul id="mcgill">
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Dark Mode"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">
+          <div class="meta">
+            <div class="name">MyCourses better PDF View - Dark Mode</div>
+            <div class="desc">Dark theme for PDFs.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-dark-pdf.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="MyCourses better PDF View - Header Toggle"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">
+          <div class="meta">
+            <div class="name">MyCourses better PDF View - Header Toggle</div>
+            <div class="desc">Toggle the PDF header.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-header-toggle.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Captions Lock"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">
+          <div class="meta">
+            <div class="name">MyCourses Lecture Recordings Captions Lock</div>
+            <div class="desc">Keep captions on.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-captions-lock.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="MyCourses Lecture Recordings Save Transcription"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">
+          <div class="meta">
+            <div class="name">MyCourses Lecture Recordings Save Transcription</div>
+            <div class="desc">Save transcripts as TXT.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-lecture-recordings-save-transcription.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="MyCourses Suppress Course Evaluation Popup"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">
+          <div class="meta">
+            <div class="name">MyCourses Suppress Course Evaluation Popup</div>
+            <div class="desc">Hide course eval popups.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/mycourses-suppress-course-eval-popup.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="SSMU Fee Opt-Out Automator"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">
+          <div class="meta">
+            <div class="name">SSMU Fee Opt-Out Automator</div>
+            <div class="desc">Batch fee opt-outs on Minerva.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/McGill/Minerva_SSMU_Fee_Opt_Out/minerva-ssmu-fee-opt-out.user.js">Install</a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <h2 class="group-head">
-    <label><input type="checkbox" class="group-check" data-group="other" checked> Other</label>
-  </h2>
-  <ul id="other">
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="Reddit Blocked Page Redirect"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">
-      <div class="meta">
-        <div class="name">Reddit Blocked Page Redirect</div>
-        <div class="desc">Open blocked pages in Redlib.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">Install</a>
-    </li>
-    <li>
-      <input type="checkbox" class="pick" checked aria-label="Sporcle Tab to Next"
-        value="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">
-      <div class="meta">
-        <div class="name">Sporcle Tab to Next</div>
-        <div class="desc">Tab / Shift+Tab to move slots.</div>
-      </div>
-      <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">Install</a>
-    </li>
-  </ul>
+  <section class="group">
+    <h2 class="group-head">
+      <input type="checkbox" class="group-check" data-group="other" checked aria-label="Select all other scripts">
+      <button class="group-toggle" type="button" aria-expanded="true" aria-controls="other-panel">
+        <span>Other</span>
+        <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+      </button>
+    </h2>
+    <div class="group-body" id="other-panel">
+      <ul id="other">
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="Reddit Blocked Page Redirect"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">
+          <div class="meta">
+            <div class="name">Reddit Blocked Page Redirect</div>
+            <div class="desc">Open blocked pages in Redlib.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/reddit-block-redirect.user.js">Install</a>
+        </li>
+        <li>
+          <input type="checkbox" class="pick" checked aria-label="Sporcle Tab to Next"
+            value="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">
+          <div class="meta">
+            <div class="name">Sporcle Tab to Next</div>
+            <div class="desc">Tab / Shift+Tab to move slots.</div>
+          </div>
+          <a class="install" href="https://raw.githubusercontent.com/nokcha0/userscripts/main/sporcle-tab-navigation.user.js">Install</a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <footer>
     If a link shows code instead of the install page, paste it into the Tampermonkey dashboard and press Ctrl/Cmd+S.
@@ -248,6 +299,16 @@
     const count = picks.filter((box) => box.checked).length;
     button.disabled = count === 0;
     button.textContent = count ? `Install selected (${count})` : 'Install selected';
+  }
+
+  for (const toggle of document.querySelectorAll('.group-toggle')) {
+    toggle.addEventListener('click', () => {
+      const group = toggle.closest('.group');
+      const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+      const collapsed = group.classList.toggle('is-collapsed');
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+      panel.inert = collapsed;
+    });
   }
 
   for (const group of groups) {
